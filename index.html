@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planeta em Pauta</title>
+<meta name="description" content="Almanaque sobre mudanças climáticas, com a voz de 21 cursos. Projeto de extensão do BICT-Mar, Unifesp.">
+<meta property="og:title" content="Planeta em Pauta">
+<meta property="og:description" content="Almanaque sobre mudanças climáticas, com a voz de 21 cursos.">
+<meta property="og:image" content="revista/p01.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1E088D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231E088D'/%3E%3Ctext x='16' y='23' font-family='Impact,sans-serif' font-size='18' fill='%23fff' text-anchor='middle'%3EPP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Josefin+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="revista/p01.jpg">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+  <div class="topo-in">
+    <a class="marca" href="#inicio" aria-label="Planeta em Pauta, início">Planeta em Pauta</a>
+    <nav aria-label="Seções">
+      <ul>
+        <li><a href="#revista">Revista</a></li>
+        <li><a href="#dados">Dados</a></li>
+        <li><a href="#vozes">Vozes</a></li>
+        <li><a href="#fazer">O que fazer</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<!-- 1. HERO -->
+<section id="inicio" class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-txt">
+      <p class="selo">Extensão · BICT-Mar · Unifesp</p>
+      <h1>Planeta <br>em Pauta</h1>
+      <p class="lead">Almanaque sobre mudanças climáticas, com a voz de 21 cursos.</p>
+      <div class="botoes">
+        <a class="btn btn-cheio" href="#revista">Ler a revista</a>
+        <a class="btn btn-linha" href="#dados">Ver os dados</a>
+      </div>
+    </div>
+    <a class="hero-capa" href="#revista" aria-label="Ir para o leitor da revista">
+      <img src="revista/p01.jpg" width="900" height="1273" fetchpriority="high"
+           alt="Capa da revista Planeta em Pauta: um planeta Terra derretendo como sorvete na casquinha, com a chamada “Alerta climático: o Brasil está preparado para um Super El Niño?”">
+    </a>
+  </div>
+</section>
+
+<!-- 2. EM NÚMEROS -->
+<section class="numeros" aria-labelledby="t-num">
+  <h2 id="t-num" class="sr">Em números</h2>
+  <ul class="wrap num-grid">
+    <li><strong data-conta="40">40</strong><span>respostas</span></li>
+    <li><strong data-conta="21">21</strong><span>cursos</span></li>
+    <li><strong data-conta="19">19</strong><span>instituições</span></li>
+    <li><strong>2,8<small>/5</small></strong><span>nota de preparo</span></li>
+  </ul>
+</section>
+
+<!-- 3. A REVISTA -->
+<section id="revista" class="sec" aria-labelledby="t-rev">
+  <div class="wrap">
+    <h2 id="t-rev" class="tit">A revista</h2>
+    <p class="sub">13 páginas sobre clima, desigualdade, oceano e profissões. Arraste ou toque na borda para virar.</p>
+    <div class="leitor" id="leitor" tabindex="0" aria-roledescription="leitor de revista" aria-label="Leitor da revista. Use as setas do teclado para virar as páginas.">
+      <div class="livro" id="livro"></div>
+    </div>
+    <div class="leitor-ctrl">
+      <button class="ic-btn" id="ant" type="button" aria-label="Página anterior">←</button>
+      <span id="pag" aria-live="polite">Capa</span>
+      <button class="ic-btn" id="prox" type="button" aria-label="Próxima página">→</button>
+    </div>
+    <p class="leitor-links">
+      <a href="revista/planeta-em-pauta.pdf" target="_blank" rel="noopener">Abrir em tela cheia (PDF) ↗</a>
+    </p>
+  </div>
+</section>
+
+<!-- 4. O QUE DIZEM OS CURSOS -->
+<section id="dados" class="sec sec-tint" aria-labelledby="t-dados">
+  <div class="wrap">
+    <h2 id="t-dados" class="tit">O que dizem os cursos</h2>
+    <p class="sub">Escolha uma área para filtrar os gráficos.</p>
+
+    <div class="filtro" role="radiogroup" aria-label="Filtrar por grande área" id="filtro"></div>
+
+    <div class="graf-grid">
+      <figure class="graf graf-larga">
+        <figcaption><h3>Quão preparados se sentem</h3><p id="f-prep"></p></figcaption>
+        <div id="g-prep" class="barras"></div>
+        <p class="nota">Nota média de 1 a 5 · (n) = respostas · linha = média geral 2,8</p>
+        <details class="det" id="det-cursos">
+          <summary>Ver por curso</summary>
+          <div id="lista-cursos"></div>
+        </details>
+      </figure>
+      <figure class="graf">
+        <figcaption><h3>O que já sentem na profissão</h3><p id="f-imp"></p></figcaption>
+        <div id="g-imp" class="barras"></div>
+        <p class="nota">% de quem respondeu · várias opções por pessoa</p>
+      </figure>
+      <figure class="graf">
+        <figcaption><h3>O que ajudaria</h3><p id="f-act"></p></figcaption>
+        <div id="g-act" class="barras"></div>
+        <p class="nota">% de quem respondeu · várias opções por pessoa</p>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 5. VOZES -->
+<section id="vozes" class="sec" aria-labelledby="t-voz">
+  <div class="wrap">
+    <h2 id="t-voz" class="tit">Vozes</h2>
+    <p class="sub">Trechos reais das respostas. Só o curso é identificado.</p>
+    <div class="carrossel" aria-roledescription="carrossel" aria-label="Depoimentos">
+      <ul class="trilho" id="trilho" tabindex="0">
+        <li class="voz voz-bm"><blockquote><p>Atuam diretamente na minha área, como cientista do mar e futura engenheira/oceanógrafa. As mudanças climáticas alteram os ecossistemas terrestres e marinhos e geram impactos severos que podem causar muitos danos a longo prazo.</p></blockquote><cite>BICT-Mar</cite></li>
+        <li class="voz"><blockquote><p>No Comércio Exterior, as mudanças climáticas podem prejudicar o transporte de mercadorias, causar atrasos nas entregas e aumentar os custos das importações e exportações.</p></blockquote><cite>Comércio Exterior</cite></li>
+        <li class="voz"><blockquote><p>Impactos negativos no direito ambiental (desmatamento, poluição etc.) devido à falta de fiscalização e responsabilização.</p></blockquote><cite>Direito</cite></li>
+        <li class="voz"><blockquote><p>Impactos diretos na matéria-prima utilizada pela indústria têxtil e no consumo.</p></blockquote><cite>Moda</cite></li>
+        <li class="voz"><blockquote><p>Conscientização sobre como os tentáculos do capitalismo influenciam negativamente na temática abordada.</p></blockquote><cite>Serviço Social</cite></li>
+        <li class="voz voz-contra"><blockquote><p>Apenas a necessidade de um ar-condicionado.</p></blockquote><cite>Engenharia da Computação</cite><span class="tag">E há quem ainda não veja o problema</span></li>
+      </ul>
+      <div class="car-ctrl">
+        <button class="ic-btn" id="v-ant" type="button" aria-label="Depoimento anterior">←</button>
+        <div class="pontos" id="pontos" aria-hidden="true"></div>
+        <button class="ic-btn" id="v-prox" type="button" aria-label="Próximo depoimento">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. O QUE FAZER -->
+<section id="fazer" class="sec sec-escura" aria-labelledby="t-faz">
+  <div class="wrap">
+    <h2 id="t-faz" class="tit">O que fazer</h2>
+    <ul class="acoes">
+      <li>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 8 12v11c0 10 7 17 16 20 9-3 16-10 16-20V12z"/><path d="M17 25l5 5 9-10"/></svg>
+        <h3>Políticas de adaptação</h3>
+        <p><b>75%</b> pedem políticas públicas de adaptação e saneamento.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="10" r="5"/><circle cx="9" cy="36" r="5"/><circle cx="39" cy="36" r="5"/><path d="M21 14 12 32M27 14l9 18M14 36h20"/></svg>
+        <h3>Parcerias em rede</h3>
+        <p><b>68%</b> querem universidade, poder público e comunidades juntos.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="18" cy="24" r="11"/><circle cx="30" cy="24" r="11"/></svg>
+        <h3>Extensão interdisciplinar</h3>
+        <p><b>45%</b> pedem projetos de extensão e pesquisa entre cursos.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 11c6-2 12-2 18 2v26c-6-4-12-4-18-2z"/><path d="M42 11c-6-2-12-2-18 2v26c6-4 12-4 18-2z"/></svg>
+        <h3>Curricularização climática</h3>
+        <p><b>48%</b> querem o clima dentro das disciplinas.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<!-- 7. SOBRE / RODAPÉ -->
+<footer id="sobre" class="rodape">
+  <div class="wrap rod-grid">
+    <div>
+      <p class="marca marca-rod">Planeta em Pauta</p>
+      <p>Projeto de extensão de estudantes do BICT-Mar da Unifesp, desenvolvido na disciplina a partir da ideia de <b>Governança em Rede</b>: universidade, poder público e comunidades pensando o clima juntos.</p>
+      <p><a class="btn btn-claro" href="revista/planeta-em-pauta.pdf" download>Baixar a revista (PDF)</a></p>
+    </div>
+    <div>
+      <details class="det det-claro">
+        <summary>Metodologia</summary>
+        <p>Formulário online respondido por 40 estudantes e egressos de 21 cursos, em 19 instituições, entre 26 e 30 de novembro de 2026. Amostra de conveniência: os números indicam tendências, sem representatividade estatística. Respostas anonimizadas; só o curso é citado. Nas perguntas de múltipla escolha, os percentuais somam mais de 100%.</p>
+      </details>
+      <details class="det det-claro">
+        <summary>Fontes da revista</summary>
+        <ul class="fontes">
+          <li>IPCC. <i>Climate Change 2023: Synthesis Report</i>, 2023.</li>
+          <li>IPCC. <i>Climate Change 2022: Impacts, Adaptation and Vulnerability</i>, 2022.</li>
+          <li>World Health Organization. <i>Heat and health</i>, 2026.</li>
+          <li>INPE. Painel El Niño 2026-2027, 2026.</li>
+          <li>ENAP. Síntese de evidências sobre racismo ambiental e seu monitoramento, 2026.</li>
+          <li>NOAA. <i>Microplastics</i>. Marine Debris Program.</li>
+          <li>Folha de S.Paulo, reportagens de 26 e 29 nov. 2026.</li>
+        </ul>
+      </details>
+    </div>
+  </div>
+  <p class="wrap assin">BICT-Mar · Universidade Federal de São Paulo (Unifesp) · 2026</p>
+</footer>
+
+<script src="assets/data.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js" defer></script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
